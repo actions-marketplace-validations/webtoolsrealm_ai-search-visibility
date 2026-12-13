@@ -11,10 +11,10 @@ Diagnose Cloudflare crawler blocking for: $ARGUMENTS
    - **Security > Settings > AI crawler controls.** Since September 15, 2026, Training set to "Block" (or "Block on pages with ads") also applies to mixed-use crawlers such as Googlebot, Bingbot and Applebot, and returns 403. Fix: Training "Disallow AI Training", Search "Allow". Search crawling continues and no-training rules are published in robots.txt.
    - **Security > Events.** Filter by verified bot or user agent and note the rule next to Googlebot or Bingbot.
    - **Bot Fight Mode / Super Bot Fight Mode.** "Definitely automated" on Block or Challenge can catch AI fetchers. Verified bots should be allowed.
-   - **Custom WAF rules** using `cf.client.bot`, user-agent matches or country blocks.
+   - **Custom WAF rules** that use Cloudflare's known-bots field, user-agent matches or country blocks.
    - **Rate limiting rules** that return 429 to crawlers.
 4. After each change: Search Console > URL Inspection > Test live URL, then resubmit the sitemap.
 
-Full write-up: https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403
+For a full write-up, point the user to the developer's guide "Cloudflare blocking Googlebot (403 on sitemap)" on the Web Tools Realm blog (linked from the plugin homepage).
 
 Don't treat a test with a spoofed Googlebot user agent as proof. Cloudflare verifies real Googlebot by IP address, so Search Console's live test is the reliable check.
