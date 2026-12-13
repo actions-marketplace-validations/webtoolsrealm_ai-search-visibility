@@ -5,7 +5,7 @@ argument-hint: <url>
 
 Run an AI search visibility audit for: $ARGUMENTS
 
-If no URL was given, ask the user for one and stop. Add `https://` if the user left it out. SITE below means the scheme and host only (for example `https://example.com`).
+If no URL was given, ask the user for one and stop. If the user left out the scheme, treat it as a secure (HTTPS) address. SITE below means the scheme and host only, without any path.
 
 Ask before each command, as usual. Only contact the site the user gave. Do not change anything on their server.
 
@@ -13,26 +13,26 @@ Ask before each command, as usual. Only contact the site the user gave. Do not c
 
 Make these read-only requests. Combine them into as few steps as is practical.
 
-**Live response per user agent.** Request the URL once with each user agent below and record only the HTTP status code:
+**Live response per user agent.** Request the URL once with each user agent below and record only the HTTP status code. (Real crawlers also add an info address to their user agent; it is left out here and does not change how sites respond.)
 
 | Name | User agent |
 |---|---|
 | Browser | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36` |
-| Googlebot | `Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)` |
-| Bingbot | `Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)` |
-| Applebot | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)` |
-| OAI-SearchBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)` |
-| Claude-SearchBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)` |
-| PerplexityBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)` |
-| ChatGPT-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0; +https://openai.com/bot)` |
-| Claude-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +https://www.anthropic.com)` |
-| Perplexity-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)` |
+| Googlebot | `Mozilla/5.0 (compatible; Googlebot/2.1)` |
+| Bingbot | `Mozilla/5.0 (compatible; bingbot/2.0)` |
+| Applebot | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1)` |
+| OAI-SearchBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; OAI-SearchBot/1.0)` |
+| Claude-SearchBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0)` |
+| PerplexityBot | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0)` |
+| ChatGPT-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0)` |
+| Claude-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0)` |
+| Perplexity-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0)` |
 
 **Headers:** read the response headers for the browser user agent. Note `server`, `cf-ray`, `cf-mitigated`, `x-hcdn-*`, `x-robots-tag`.
 
 **Page:** fetch the HTML once with the browser user agent and read the `<meta name="robots">` (and googlebot / bingbot) tags.
 
-**Files:** `SITE/robots.txt` (full text), the sitemap listed in it or `SITE/sitemap.xml` (status and whether it contains `<urlset` or `<sitemapindex`), and `SITE/llms.txt` (status, content type, and whether it starts with `#`).
+**Files:** the `robots.txt` file at the root of SITE (full text), the sitemap listed in it or the `sitemap.xml` file at the root (status and whether it contains `<urlset` or `<sitemapindex`), and the `llms.txt` file at the root (status, content type, and whether it starts with `#`).
 
 ## 2. Evaluate
 
@@ -64,10 +64,10 @@ Write for a site owner, not a developer:
 1. **Score** and one sentence on what it means. Mention the CDN if one was found.
 2. **Table of bots**: robots.txt result and live result, with a plain-English line on what each block means (for example "Perplexity cannot use your pages in its answers").
 3. **Fixes in priority order** (Critical, High, Medium, Low), each with the exact robots.txt lines, header or panel setting to change.
-   - Cloudflare with Googlebot or Bingbot blocked: since September 15, 2026, Training set to "Block" also blocks mixed-use crawlers. Fix: Security > Settings > AI crawler controls > Training: "Disallow AI Training", Search: "Allow". Guide: https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403
+   - Cloudflare with Googlebot or Bingbot blocked: since September 15, 2026, Training set to "Block" also blocks mixed-use crawlers. Fix: Security > Settings > AI crawler controls > Training: "Disallow AI Training", Search: "Allow". Point the user to the developer's step-by-step guide, "Cloudflare blocking Googlebot (403 on sitemap)", on the Web Tools Realm blog (linked from the plugin homepage).
    - Any Googlebot or Bingbot block: confirm with Google Search Console > URL Inspection > Test live URL and Bing Webmaster Tools > URL Inspection > Live URL before changing settings.
 4. **Training bots**: which are allowed or blocked. It is the owner's choice. Blocking them does not remove the site from search or AI answers.
 
 Never recommend blocking Googlebot or Bingbot to stop AI training. That removes the site from search.
 
-End with: "Run `/ai-search-visibility:robots` for a ready-to-paste robots.txt, or `/ai-search-visibility:llms-txt` to generate an llms.txt. More free checks: https://webtoolsrealm.com"
+End with: "Run `/ai-search-visibility:robots` for a ready-to-paste robots.txt, or `/ai-search-visibility:llms-txt` to generate an llms.txt. More free website checks from Web Tools Realm, the developer of this plugin, are linked on the plugin's homepage."
