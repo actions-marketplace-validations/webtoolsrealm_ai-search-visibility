@@ -1,5 +1,7 @@
 # AI Search Visibility Checker
 
+> ✅ **Now available in the official Claude plugin directory.** [Add AI Search Visibility Checker to Claude](https://claude.ai/customize/plugins/id/d6b1ab59-b188-4da1-907d-db26c3153d0d%40anthropic-plugin-directory?via=directory)
+
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-AI%20Search%20Visibility%20Check-blue?logo=github)](https://github.com/marketplace/actions/ai-search-visibility-check)
 
 **Can ChatGPT, Claude, Perplexity and Google's AI actually read your website?**
@@ -50,7 +52,11 @@ Full sample: [examples/sample-report.md](examples/sample-report.md)
 
 ---
 
-## 1. Use it in Claude Code
+## 1. Use it in Claude
+
+**Easiest:** add it from the [official Claude plugin directory](https://claude.ai/customize/plugins/id/d6b1ab59-b188-4da1-907d-db26c3153d0d%40anthropic-plugin-directory?via=directory). It works in Claude Code, Cowork and the Claude apps.
+
+**Or in Claude Code:**
 
 ```
 /plugin install ai-search-visibility --marketplace webtoolsrealm/ai-search-visibility
@@ -128,8 +134,10 @@ If Googlebot or Bingbot is blocked in robots.txt the score is capped at 39. If e
 - [HTTP Status Code Checker](https://webtoolsrealm.com/tool/http-status-code-checker)
 - [Redirect Checker](https://webtoolsrealm.com/tool/redirect-checker)
 - [SSL Checker](https://webtoolsrealm.com/tool/ssl-checker)
+- [Campaign Link & Tracking QA](https://github.com/webtoolsrealm/campaign-link-qa)
 - [SEO Toolkit for Claude Code](https://github.com/webtoolsrealm/seo-toolkit)
 - Guide: [Cloudflare blocking Googlebot (403 on sitemap)](https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403)
+- [All WebTools Realm plugins & open-source tools](https://webtoolsrealm.com/page/open-source)
 
 ## Contributing
 
